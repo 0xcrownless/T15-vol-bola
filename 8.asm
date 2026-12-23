@@ -6,9 +6,9 @@
 header:    .ascii  "T15 Assembly MIPS - Kelompok 8 (Kasus H: Volume Bola)\n"
            .ascii  "Anggota Kelompok:\n"
            .ascii  "1. Muhammad Reval Satria Pratama (1030325300015)\n"
-           .ascii  "2."
-           .ascii  "3."
-           .ascii  "4."
+           .ascii  "2. I Gede Arya Yoga Saputra (103032530026)\n"
+           .ascii  "3. \n"
+           .ascii  "4. \n"
            .ascii  "-----------------------------------------------------\n"
            .asciiz "Petunjuk: Masukkan 8008 pada Jari-jari 1 untuk keluar\n"
 
@@ -27,7 +27,6 @@ kat_berat:  .asciiz "BOLA 1 LEBIH BERAT\n"
 
 .text
 .globl main
-
 
 main:
     li   $v0, 4                
@@ -89,11 +88,33 @@ save_r2:
     move $s1, $v0            
     jr   $ra                   
 
-
-
-
-
 HITUNG:
+    mul  $t0, $s0, $s0
+    mul  $t0, $t0, $s0
+    li   $s2, 0
+    li   $t1, 4
+loop_v1:
+    add  $s2, $s2, $t0
+    addi $t1, $t1, -1
+    bgtz $t1, loop_v1
+
+    mul  $t0, $s1, $s1
+    mul  $t0, $t0, $s1
+    li   $s3, 0
+    li   $t1, 4
+loop_v2:
+    add  $s3, $s3, $t0
+    addi $t1, $t1, -1
+    bgtz $t1, loop_v2
+
+    li   $s4, 1
+    beq  $s2, $s3, akhir_hitung
+    blt  $s2, $s3, bola1_ringan
+    li   $s4, 2
+    jr   $ra
+bola1_ringan:
+    li   $s4, 0
+akhir_hitung:
     jr   $ra
 
 KELUARAN:
